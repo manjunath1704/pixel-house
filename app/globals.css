@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --background: 222 47% 6%;
+  --foreground: 0 0% 98%;
+  --card: 223 41% 10%;
+  --card-foreground: 0 0% 98%;
+  --popover: 223 41% 10%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 37 98% 64%;
+  --primary-foreground: 222 47% 6%;
+  --secondary: 220 18% 18%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 220 18% 16%;
+  --muted-foreground: 220 10% 68%;
+  --accent: 356 76% 64%;
+  --accent-foreground: 0 0% 98%;
+  --border: 220 18% 18%;
+  --input: 220 18% 18%;
+  --ring: 37 98% 64%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-inter);
+  color: hsl(var(--foreground));
+  background:
+    radial-gradient(circle at top left, rgba(255, 196, 112, 0.14), transparent 30%),
+    radial-gradient(circle at right 15%, rgba(247, 87, 133, 0.08), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(76, 130, 255, 0.08), transparent 24%),
+    linear-gradient(180deg, #090b10 0%, #0c1018 45%, #07090d 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+  opacity: 0.2;
+}
+
+::selection {
+  background: rgba(255, 196, 112, 0.28);
+  color: white;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.glass {
+  background: rgba(12, 16, 24, 0.6);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 196, 112, 0.2), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.08), transparent 20%),
+    radial-gradient(circle at 50% 80%, rgba(255, 107, 107, 0.15), transparent 25%);
+}
+
+.noise {
+  position: relative;
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+}
+
+.mask-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.photo-card img {
+  transform: scale(1);
+  transition: transform 500ms ease, filter 500ms ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.08);
+  filter: saturate(1.06) contrast(1.05);
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
