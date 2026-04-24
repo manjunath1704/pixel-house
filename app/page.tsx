@@ -64,7 +64,7 @@ const portfolio = [
     title: "Golden Hour Vows",
     category: "Wedding",
     image:
-      "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1200&q=80"
+      "https://images.pexels.com/photos/2507026/pexels-photo-2507026.jpeg?auto=compress&cs=tinysrgb&w=1200"
   },
   {
     title: "Quiet Luxury Portrait",
